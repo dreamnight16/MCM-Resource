@@ -86,4 +86,4 @@ MATLAB: `algorithms/matlab/topsis.m`
 ## 7. 参考资料
 
 - Hwang, C.L., Yoon, K. (1981). Multiple Attribute Decision Making. Springer.
-- references/ 目录下相关 Python/MATLAB 代码实现
+- 算法实现见第 4 节；本仓库没有 references/ 目录。

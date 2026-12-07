@@ -6,18 +6,14 @@
 
 ## 模型列表
 
-| 模型 | 文件 | 定权方式 | 适用场景 |
-|------|------|---------|---------|
-| 层次分析法(AHP) | `ahp.md` | 主观 | 分层评价体系、指标依赖性 |
-| TOPSIS法 | `topsis.md` | 可主观/客观 | 多方案优劣排序 |
-| 模糊综合评价 | `fuzzy_comprehensive.md` | 主观 | 定性指标多、边界模糊 |
-| 灰色关联分析 | `grey_relational.md` | 客观 | 小样本、信息不完全 |
-| 熵权法 | `entropy_weight.md` | 客观 | 数据充分、指标独立 |
-| 主成分分析(PCA) | `pca.md` | 客观 | 降维、消除共线性 |
-| 数据包络分析(DEA) | `dea.md` | — | 效率评价（CCR/BCC） |
-| 秩和比法(RSR) | `rsr.md` | 非参数 | 非参数综合评价 |
-| 因子分析 | `factor_analysis.md` | 客观 | 潜变量提取 |
-| 组合评价 | `combined_evaluation.md` | — | 多方法综合对比验证 |
+| 模型 | 文档 | 代码 | 定权方式 | 适用场景 |
+|------|------|------|---------|---------|
+| 层次分析法(AHP) | [ahp.md](ahp.md) | `ahp.py`、`ahp.m` | 主观 | 分层评价体系、指标依赖性 |
+| TOPSIS法 | [topsis.md](topsis.md) | `topsis.py`、`topsis.m` | 可主观/客观 | 多方案优劣排序 |
+| 模糊综合评价 | 未编写 | `fuzzy_comprehensive.py` | 主观 | 定性指标多、边界模糊 |
+| 熵权法 | 未编写 | `entropy_weight.py` | 客观 | 数据充分、指标独立 |
+
+以下主题只出现在本分类的知识框架里，仓库目前没有对应文档或代码：灰色关联分析、主成分分析(PCA)、数据包络分析(DEA)、秩和比法、因子分析、组合评价。
 
 ## 定权方法对比
 
@@ -35,6 +31,8 @@
            └──────┘
 ```
 
+上图是方法分类，不代表仓库已经实现 Delphi、PCA 或 CRITIC。当前仓库的定权实现只有 AHP 与熵权法。
+
 ## 建模步骤（通用）
 
 1. **建立评价指标体系** — 确定目标层、准则层、指标层
@@ -46,17 +44,16 @@
 ## 代码索引
 
 Python 实现在 `algorithms/python/`：
-- `ahp.py` — 层次分析法（含一致性检验）
-- `topsis.py` — TOPSIS综合评价
-- `fuzzy_comprehensive.py` — 模糊综合评价
+- `ahp.py` — 层次分析法（一致性检验 + 权重灵敏度）
+- `topsis.py` — TOPSIS 综合评价
+- `fuzzy_comprehensive.py` — 模糊综合评价（四种算子）
 - `entropy_weight.py` — 熵权法
-- `grey_relational.py` — 灰色关联分析
-- `pca.py` — 主成分分析
 
 MATLAB 实现在 `algorithms/matlab/`：
 - `ahp.m` — 层次分析法
-- `topsis.m` — TOPSIS法
-- `fuzzy_comprehensive.m` — 模糊综合评价
+- `topsis.m` — TOPSIS 法
+
+模糊综合评价和熵权法目前只有 Python 实现。
 
 ## 常见赛题
 

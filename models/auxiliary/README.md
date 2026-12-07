@@ -6,14 +6,16 @@
 
 ## 模型列表
 
-| 模型 | 文件 | 用途 | 重要性 |
-|------|------|------|--------|
-| 灵敏性分析 | `sensitivity_analysis.md` | 检验模型对参数变化的鲁棒性 | ★★★★★ |
-| 数据预处理 | `data_preprocessing.md` | 缺失值、异常值、标准化、编码 | ★★★★★ |
-| 特征工程 | `feature_engineering.md` | 降维、选择、构造 | ★★★★ |
-| 相关性分析 | `correlation_analysis.md` | Pearson/Spearman/Kendall/偏相关 | ★★★★ |
-| 稳健性分析 | `robust_analysis.md` | 更换变量度量、更换样本、更换方法 | ★★★★ |
-| 不确定性分析 | `uncertainty_analysis.md` | 参数不确定性传播、置信区间 | ★★★ |
+| 方法 | 文档 | 代码 | 用途 | 重要性 |
+|------|------|------|------|--------|
+| 灵敏性分析 | 未编写 | `sensitivity_analysis.py` | OAT、Morris 筛选、Sobol 指数 | ★★★★★ |
+| 数据预处理 | 未编写 | `normalize.py`、`normalize.m` | Min-Max/Z-score/Robust/向量归一化/小数定标；缺失值、IQR 异常值 | ★★★★★ |
+| 特征工程 | 未编写 | 未实现 | 降维、特征选择、特征构造 | ★★★★ |
+| 相关性分析 | 未编写 | 未实现 | Pearson/Spearman/Kendall/偏相关 | ★★★★ |
+| 稳健性分析 | 未编写 | 未实现 | 更换变量度量、样本、方法 | ★★★★ |
+| 不确定性分析 | 未编写 | 未实现 | 参数不确定性传播、置信区间 | ★★★ |
+
+本分类目前没有模型文档，代码只覆盖灵敏性分析和基础预处理；相关分析、PCA、编码、多重插补等需要借助 pandas/scikit-learn/statsmodels。
 
 ## 灵敏性分析：必做加分项
 
@@ -59,13 +61,10 @@
 ## 代码索引
 
 Python 实现在 `algorithms/python/`：
-- `sensitivity_analysis.py` — 灵敏性分析（Morris + Sobol）
-- `normalize.py` — 数据标准化
-- `handle_missing.py` — 缺失值处理
-- `outlier_detection.py` — 异常值检测
-- `pca.py` — 主成分分析降维
+- `sensitivity_analysis.py` — OAT、Morris、Sobol（SALib）
+- `normalize.py` — 五种缩放、缺失值填充、IQR 异常值检测
 
 MATLAB 实现在 `algorithms/matlab/`：
 - `normalize.m` — 数据标准化
-- `handle_missing.m` — 缺失值处理
-- `pca_analysis.m` — 主成分分析
+
+仓库没有 `handle_missing.py`、`outlier_detection.py`、`pca.py`、`handle_missing.m` 或 `pca_analysis.m`。

@@ -14,9 +14,8 @@ ai-tools/
 │   └── anti-ai-writing.md       # 去AI化写作40个技巧
 ├── skills/                      # Claude Code / Codex CLI Skill 配置
 │   └── claude-skill.md          # 数学建模 Skill 安装与使用指南
-├── workflow/                    # AI 辅助全流程
-│   └── ai-workflow.md           # 96小时 AI 辅助时间线与操作指南
-└── references/                  # 外部参考
+└── workflow/                    # AI 辅助全流程
+    └── ai-workflow.md           # 96小时 AI 辅助时间线与操作指南
 ```
 
 ## 快速开始

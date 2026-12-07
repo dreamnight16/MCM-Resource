@@ -1,16 +1,12 @@
-# 时间序列分析（指数平滑 + ARIMA）
+# 时间序列分析（ARIMA/SARIMA）
 
 ## 1. 模型原理
 
 时间序列分析通过挖掘数据自身的时序规律（趋势、季节、周期）进行预测，不需要外部自变量。
 
-### 指数平滑法
+### 指数平滑（未实现）
 
-| 类型 | 适用 | 公式 |
-|------|------|------|
-| 一次平滑 | 无趋势无季节性 | $\hat{y}_{t+1} = \alpha y_t + (1-\alpha)\hat{y}_t$ |
-| 二次平滑 (Holt) | 有趋势无季节性 | 增加趋势项 $b_t$ |
-| 三次平滑 (Holt-Winters) | 有趋势有季节性 | 增加季节项 $s_t$ |
+一次平滑、Holt、Holt-Winters 常作为 ARIMA 的对照方法。本仓库没有指数平滑代码，需要时可用 statsmodels 的 `ExponentialSmoothing` 或 R 的 `forecast` 包；下文只展开仓库实际实现的 ARIMA/SARIMA。
 
 ### ARIMA(p,d,q)
 
@@ -37,14 +33,14 @@ SARIMA(p,d,q)(P,D,Q)s，其中 P/D/Q 为季节项，s 为周期长度。
 | 条件 | 推荐模型 |
 |------|---------|
 | 数据 < 10个 | 灰色预测 GM(1,1) |
-| 数据 10-50, 无季节 | 指数平滑 |
+| 数据 10-50, 无季节 | 指数平滑（仓库未实现） |
 | 数据 > 30, 有趋势 | ARIMA |
-| 数据 > 30, 有季节 | SARIMA 或 Holt-Winters |
+| 数据 > 30, 有季节 | SARIMA；Holt-Winters 未实现 |
 | 数据 > 100, 复杂 | LSTM/GRU |
 
 ## 4. 代码实现
 
-Python: `algorithms/python/arima.py` (自动定阶 + 白噪声诊断)
+Python: `algorithms/python/arima.py`（`auto_arima` 自动定阶、`arima_forecast` 预测、`check_residual_white_noise` 残差诊断）
 MATLAB: `algorithms/matlab/arima_forecast.m`
 
 ## 5. 注意事项

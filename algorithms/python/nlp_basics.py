@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 NLP 基础工具 — Python 实现
-功能：TF-IDF / LDA 主题模型 / Word2Vec / 文本预处理
+功能：TF-IDF / LDA 主题模型 / 文本预处理；Word2Vec 未实现
 
 用法：
     pip install scikit-learn gensim jieba

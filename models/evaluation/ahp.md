@@ -105,4 +105,4 @@ MATLAB: `algorithms/matlab/ahp.m`
 ## 7. 参考资料
 
 - Saaty, T.L. (1980). The Analytic Hierarchy Process. McGraw-Hill.
-- references/ 目录下相关 MATLAB/Python 代码
+- 算法实现见第 4 节；本仓库没有 references/ 目录。

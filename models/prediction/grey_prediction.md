@@ -83,4 +83,4 @@ MATLAB: `algorithms/matlab/grey_model.m`
 ## 7. 参考资料
 
 - 邓聚龙. (1987). 灰色系统基本方法. 华中理工大学出版社.
-- references/ 目录下 Python 和 MATLAB 代码包
+- 算法实现见第 4 节；本仓库没有 references/ 目录。

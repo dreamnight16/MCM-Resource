@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [master, main]
   pull_request:
-    branches: [main]
+    branches: [master, main]
 
 jobs:
   check:
@@ -32,11 +32,15 @@ jobs:
 
       - name: Check template files
         run: |
-          for f in templates/*.tex; do
-            [ -f "$f" ] && echo "  [OK] $f" || true
-          done
-          for f in templates/*.py; do
-            [ -f "$f" ] && echo "  [OK] $f" || true
+          for f in templates/latex/mcm_template.tex \
+                   templates/python/data_process_template.py \
+                   templates/python/visualization_template.py; do
+            if [ -f "$f" ]; then
+              echo "  [OK] $f"
+            else
+              echo "  [MISSING] $f"
+              exit 1
+            fi
           done
 
       - name: Set up Python 3.11

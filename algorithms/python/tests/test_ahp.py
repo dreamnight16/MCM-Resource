@@ -66,6 +66,11 @@ class TestAhpWeights:
         with pytest.raises(ValueError, match="对角线"):
             ahp_weights(A)
 
+    def test_invalid_non_reciprocal(self):
+        A = np.array([[1, 2], [3, 1]])
+        with pytest.raises(ValueError, match="正互反"):
+            ahp_weights(A)
+
     def test_large_matrix_runs(self):
         n = 10
         A = np.ones((n, n))

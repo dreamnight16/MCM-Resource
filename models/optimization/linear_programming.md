@@ -78,4 +78,4 @@ MATLAB: 使用 `linprog(f, A, b, Aeq, beq, lb, ub)`
 ## 7. 参考资料
 
 - Dantzig, G.B. (1963). Linear Programming and Extensions. Princeton University Press.
-- references/ 目录下 MATLAB 优化相关代码
+- 算法实现见第 4 节；本仓库没有 references/ 目录，MATLAB 直接调用 `linprog`。

@@ -47,6 +47,8 @@ def ahp_weights(judgment_matrix, method='geometric'):
         raise ValueError("判断矩阵元素必须为正")
     if not np.allclose(np.diag(A), 1):
         raise ValueError("对角线元素必须为1")
+    if not np.allclose(A * A.T, 1.0, rtol=1e-7, atol=1e-9):
+        raise ValueError("判断矩阵必须满足正互反性 a[i,j] = 1/a[j,i]")
 
     # 计算权重
     if method == 'geometric':
@@ -123,7 +125,6 @@ def sensitivity_check(judgment_matrix, perturb_index, perturb_range=(-0.2, 0.2, 
     灵敏性检查：扰动单个判断值，观察 CR 变化
     """
     A = np.asarray(judgment_matrix, dtype=float)
-    n = A.shape[0]
     i, j = perturb_index
 
     results = []

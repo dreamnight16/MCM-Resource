@@ -69,7 +69,6 @@
 
 ## 相关模型
 
-- `models/statistics/panel_data.md`
-- `models/statistics/did.md`
-- `models/statistics/rdd.md`
-- `models/statistics/instrumental_variable.md`
+- [统计与计量模型索引](../models/statistics/README.md)
+- 代码：`algorithms/python/did.py`（经典 DID、面板双向固定效应、平行趋势、安慰剂检验）
+- 仓库没有 `panel_data.md`、`did.md`、`rdd.md`、`instrumental_variable.md` 模型文档；面板回归、RDD、IV 需用 statsmodels/linearmodels 或 Stata/R。

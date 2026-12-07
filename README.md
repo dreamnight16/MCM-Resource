@@ -9,54 +9,51 @@ A comprehensive knowledge base designed for **all types of mathematical modeling
 ```
 MCM-Resource/
 ├── README.md                    ← You are here
-├── requirements.txt             # Python dependencies (tiered: core / algorithm / optional)
+├── requirements.txt             # Python dependencies (core + optional extras)
 ├── pyproject.toml               # pytest + ruff + coverage configuration
 ├── pyrightconfig.json           # Type checking configuration
-├── models/                      # Model knowledge system (organized by problem type)
-│   ├── optimization/            # Optimization and Control
-│   ├── evaluation/              # Evaluation and Decision Making
-│   ├── prediction/              # Prediction and Forecasting
-│   ├── classification/          # Classification and Discrimination
-│   ├── differential/            # Mechanistic Analysis (Differential Equations / Physical Modeling)
-│   ├── statistics/              # Statistics and Econometrics
-│   ├── simulation/              # Simulation and Modeling
-│   └── auxiliary/               # General Auxiliary Methods
+├── models/                      # Model indexes and the model docs that exist
+│   ├── evaluation/              # ahp.md, topsis.md
+│   ├── optimization/            # linear_programming.md
+│   ├── prediction/              # grey_prediction.md, time_series.md
+│   ├── classification/          # category index only
+│   ├── differential/            # category index only
+│   ├── statistics/              # category index only
+│   ├── simulation/              # category index only
+│   └── auxiliary/               # category index only
 ├── algorithms/                  # Runnable code
-│   ├── python/
-│   │   └── tests/               # pytest test suite (67 tests)
-│   └── matlab/
-├── competitions/                # Competition-specific guides
-├── templates/                   # Thesis/Data processing templates
-│   ├── python/
-│   ├── matlab/
-│   └── latex/
-├── ai-tools/                    # ★ AI-Assisted Toolset (New in 2026)
-│   ├── prompts/                 # Stage-specific prompt templates
-│   ├── skills/                  # Claude Code Skill configurations
-│   └── workflow/                # AI-assisted full workflow
-├── data/                        # Sample datasets (CSV)
-├── .github/                     # CI/CD + Issue/PR templates
-│   └── workflows/               # GitHub Actions (pytest + link check + lint)
-├── tools/                       # Utility scripts
-├── papers/                      # Excellent paper analysis notes
-├── notes/                       # Learning notes
-└── scripts/                     # Helper scripts
+│   ├── python/                  # 29 standalone scripts
+│   │   └── tests/               # pytest suite (74 tests)
+│   └── matlab/                  # 8 standalone scripts
+├── competitions/                # 4 competition-specific guides
+├── templates/
+│   ├── latex/mcm_template.tex
+│   └── python/                  # data processing + visualization templates
+├── ai-tools/                    # Optional AI prompts, skill guide, workflow
+│   ├── prompts/
+│   ├── skills/
+│   └── workflow/
+├── data/                        # 3 sample CSV files + README
+├── .github/                     # CI + issue/PR templates
+├── papers/                      # Paper-analysis template (placeholder)
+├── notes/                       # Study-note template (placeholder)
+└── tools/                       # Planned helper tools (README only)
 ```
 
 ## Competition-Method Quick Reference Matrix
 
-| Problem Feature | Corresponding Model Directory | Priority Reading Order |
-|---------------|-----------------------------|----------------------|
-| Need optimal solution | `models/optimization/` | linear_programming → multi_objective → intelligent_algorithm |
-| Need ranking/scoring | `models/evaluation/` | ahp → topsis → entropy_weight |
-| Predict future trends | `models/prediction/` | grey_prediction → time_series → deep_learning_prediction |
-| Classification/Clustering | `models/classification/` | clustering → svm → xgboost_lightgbm |
-| Physics/Engineering modeling | `models/differential/` | ode_basics → pde_numerical → dimensional_analysis |
-| Policy evaluation/Causal inference | `models/statistics/` | did → panel_data → synthetic_control |
-| Uncertainty/Stochastic problems | `models/simulation/` | monte_carlo → bootstrap |
-| Text data processing | `models/classification/` | nlp_basics → clustering |
-| Financial data | `models/optimization/` + `models/statistics/` | portfolio_optimization → time_series |
-| Need AI assistance | `ai-tools/` | prompts/stage-prompts → skills/claude-skill |
+| Problem Feature | Start Here | Available Material |
+|---------------|------------|--------------------|
+| Need optimal solution | `models/optimization/` | [linear_programming.md](models/optimization/linear_programming.md); `lp_solver.py`, `integer_programming.py`, `genetic_algorithm.py` |
+| Need ranking/scoring | `models/evaluation/` | [ahp.md](models/evaluation/ahp.md), [topsis.md](models/evaluation/topsis.md); `entropy_weight.py`, `fuzzy_comprehensive.py` |
+| Predict future trends | `models/prediction/` | [grey_prediction.md](models/prediction/grey_prediction.md), [time_series.md](models/prediction/time_series.md); `arima.py`, `lstm_predictor.py` |
+| Classification/Clustering | `models/classification/` | Category index only; `svm_classifier.py`, `decision_tree.py`, `clustering.py`, `xgboost_lightgbm.py` |
+| Physics/Engineering modeling | `models/differential/` | Category index only; `ode_solver.py` (no dedicated model docs yet) |
+| Policy evaluation/Causal inference | `models/statistics/` | Category index only; `did.py` (no dedicated model docs yet) |
+| Uncertainty/Stochastic problems | `models/simulation/` | Category index only; `monte_carlo.py`, `system_dynamics.py` |
+| Text data processing | `models/classification/` | Category index only; `nlp_basics.py`, `clustering.py` |
+| Financial data | `models/optimization/` + `models/statistics/` | `lp_solver.py`; [time_series.md](models/prediction/time_series.md); `arima.py` |
+| Need AI assistance | `ai-tools/` | [stage-prompts.md](ai-tools/prompts/stage-prompts.md), [claude-skill.md](ai-tools/skills/claude-skill.md), [ai-workflow.md](ai-tools/workflow/ai-workflow.md) |
 
 ## AI-Assisted Tools (New in 2026)
 
@@ -91,19 +88,19 @@ See detailed competition-specific guides under the [`competitions/`](competition
 
 ### Quick Start
 
-1. **Install dependencies** → `pip install -r requirements.txt` (core deps: numpy, scipy, pandas, scikit-learn)
+1. **Install dependencies** → install the core stack with `pip install numpy scipy pandas scikit-learn matplotlib`; `pip install -r requirements.txt` pulls every optional dependency, including TensorFlow and XGBoost
 2. **Determine the problem type** → Refer to the quick reference matrix above to locate the model directory
-3. **Read the model documentation** → `models/<category>/<model-name>.md` to understand principles and applicable scenarios
+3. **Read the model documentation** → model docs exist for AHP, TOPSIS, linear programming, grey prediction, and time series; each category README lists what is documented and what is not
 4. **Run code examples** → `algorithms/{python,matlab}/` contains independently runnable implementations
-5. **Apply thesis templates** → `templates/latex/` contains MCM/CUMCM thesis templates
+5. **Apply thesis templates** → `templates/latex/` contains an MCM/CUMCM thesis template
 
 ### Model Document Structure
 
-Each `.md` file contains:
+Each model document contains:
 1. Model principles (mathematical formulas + intuitive explanations)
 2. Applicable scenarios (competition problem types + typical problem examples)
 3. Modeling steps (step-by-step instructions)
-4. Code implementation (Python + MATLAB key snippets)
+4. Code locations and implementation notes (Python + MATLAB)
 5. Important notes (pros and cons, common pitfalls, parameter tuning suggestions)
 6. Thesis presentation suggestions (equation numbering, chart types, conclusion writing)
 7. References
@@ -126,45 +123,45 @@ Each file includes `if __name__ == '__main__':` (Python) or built-in example dat
 ### Development
 
 ```bash
-# Run all tests (67 tests covering core algorithms)
+# Run all tests (74 tests; the optional PuLP test is skipped if PuLP is absent)
 pytest algorithms/python/tests/ -v
 
 # Run tests with coverage report
 pip install pytest-cov
 pytest algorithms/python/tests/ --cov=algorithms/python --cov-report=term-missing
 
-# Lint check
+# Lint check (advisory; existing code has known violations)
 pip install ruff
-ruff check algorithms/python/
+ruff check algorithms/python/ --ignore E501,N802,N803
 ```
 
-CI (GitHub Actions) runs `pytest` + `ruff` on every push and PR.
+CI (GitHub Actions) runs `pytest` and a markdown link check on pushes and pull requests to `master` or `main`. Ruff runs with `|| true`, so its findings are advisory and do not fail the build.
 
 ## Model Classification Overview
 
 ### Optimization and Control — `models/optimization/`
-Linear Programming · Integer Programming · Nonlinear Programming · Dynamic Programming · Multi-Objective Optimization · Graph Theory Optimization · Queuing Theory · Game Theory · Portfolio Optimization · Scheduling Optimization
+**Documented:** linear programming. **Implemented:** LP/ILP (`lp_solver.py`, `integer_programming.py`), genetic algorithm, particle swarm, simulated annealing, Dijkstra/Floyd/Kruskal/Prim, game theory. Nonlinear programming, dynamic programming, multi-objective optimization, queuing theory, portfolio optimization, and scheduling have no dedicated doc or implementation in this repository yet.
 
 ### Evaluation and Decision Making — `models/evaluation/`
-AHP · TOPSIS · Fuzzy Comprehensive Evaluation · Grey Relational Analysis · Entropy Weight Method · PCA · Data Envelopment Analysis (DEA) · Rank Sum Ratio · Factor Analysis · Combined Evaluation
+**Documented:** AHP and TOPSIS. **Implemented:** entropy weights (`entropy_weight.py`) and fuzzy comprehensive evaluation (`fuzzy_comprehensive.py`), in addition to AHP and TOPSIS. Grey relational analysis, PCA, DEA, rank-sum ratio, factor analysis, and combined evaluation are only listed in the category index, without docs or code.
 
 ### Prediction and Forecasting — `models/prediction/`
-Grey Prediction · Time Series (ARIMA/SARIMA) · Regression Analysis · Markov Prediction · Neural Network Prediction · Deep Learning Prediction (LSTM/GRU) · Interpolation and Fitting · Combined Forecasting
+**Documented:** grey prediction and time series. **Implemented:** grey model (`grey_model.py`), ARIMA (`arima.py`), and an optional LSTM predictor that needs TensorFlow. Regression, Markov prediction, interpolation/fitting, combined forecasting, and other neural-network variants are listed in the category index but not implemented here.
 
 ### Classification and Discrimination — `models/classification/`
-SVM · Decision Tree/Random Forest · XGBoost/LightGBM · Clustering (K-means/Hierarchical/DBSCAN) · Fisher Discriminant · Logistic Regression · Ensemble Learning (Stacking) · NLP Fundamentals · Bayesian Methods
+No dedicated model docs are written yet; the category README is the index. **Implemented:** SVM, random forest (`decision_tree.py`), K-means/hierarchical clustering/DBSCAN, XGBoost/LightGBM, TF-IDF and LDA text utilities, and Bayesian MCMC. A plain decision tree, Fisher discriminant, logistic regression, and stacking/blending ensembles are listed in the index but have no matching file.
 
 ### Mechanistic Analysis — `models/differential/`
-ODE Modeling · PDE Numerical Solution · Stability Analysis · Population/Ecology Models · Epidemic Models (SIR/SEIR) · Diffusion Models · Dimensional Analysis · Kinematics/Dynamics
+No dedicated model docs are written yet; the category README is the index. **Implemented:** an ODE solver file (`ode_solver.py`) with a `solve_ivp` wrapper, manual RK4, phase portraits, and logistic growth, Lotka-Volterra, SIR, and SEIR example equations. PDE numerics, dedicated stability analysis, diffusion, dimensional analysis, and kinematics are not implemented.
 
 ### Statistics and Econometrics — `models/statistics/`
-Panel Data Analysis · Difference-in-Differences (DID) · Regression Discontinuity (RDD) · Instrumental Variables (IV) · Mediation/Moderation Effects · Structural Equation Modeling (SEM) · Spatial Econometrics · Survival Analysis · Synthetic Control Method
+No dedicated model docs are written yet; the category README is the index. **Implemented:** difference-in-differences (`did.py`). Panel data, RDD, instrumental variables, mediation/moderation, SEM, spatial econometrics, survival analysis, and synthetic control are listed in the index but have no code.
 
 ### Simulation and Modeling — `models/simulation/`
-Monte Carlo Simulation · System Dynamics · Cellular Automata · Agent-Based Modeling · Bootstrap
+No dedicated model docs are written yet; the category README is the index. **Implemented:** Monte Carlo simulation and system dynamics. Cellular automata, agent-based modeling, and bootstrap are listed in the index but have no code.
 
 ### General Auxiliary — `models/auxiliary/`
-Sensitivity Analysis · Data Preprocessing · Feature Engineering · Correlation Analysis · Robustness Analysis · Uncertainty Analysis
+No dedicated model docs are written yet; the category README is the index. **Implemented:** sensitivity analysis (`sensitivity_analysis.py`) and basic preprocessing (`normalize.py`: five scaling methods, missing-value filling, IQR outlier detection). Feature engineering, correlation analysis, robust/uncertainty analysis, PCA, and multiple imputation are listed in the index but have no code.
 
 ---
 

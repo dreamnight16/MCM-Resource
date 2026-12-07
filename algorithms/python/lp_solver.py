@@ -26,7 +26,8 @@ def solve_lp(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None, bounds=None, method=
     A_ub, b_ub : 不等式约束
     A_eq, b_eq : 等式约束
     bounds : 变量上下界
-    method : 'highs' (推荐) / 'simplex' / 'interior-point'
+    method : 'highs'（默认）；其余取值传给 scipy.optimize.linprog，
+              可选项取决于 SciPy 版本
 
     Returns
     -------
@@ -66,16 +67,14 @@ def solve_ilp(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
     n = len(c)
     prob = pulp.LpProblem("ILP", pulp.LpMaximize if maximize else pulp.LpMinimize)
 
-    # 决策变量（整数）
-    x = [pulp.LpVariable(f'x{i}', lowBound=0, upBound=None, cat='Integer') for i in range(n)]
-
-    # 变量上下界
-    if bounds:
-        for i, (lb, ub) in enumerate(bounds):
-            if lb is not None:
-                x[i].lowBound = lb
-            if ub is not None:
-                x[i].upBound = ub
+    # 决策变量（整数）；上下界在创建时写入，避免求解器读取变量后才修改
+    x = []
+    for i in range(n):
+        lb, ub = 0, None
+        if bounds is not None:
+            lb, ub = bounds[i]
+            lb = 0 if lb is None else lb
+        x.append(pulp.LpVariable(f'x{i}', lowBound=lb, upBound=ub, cat='Integer'))
 
     # 目标函数
     prob += pulp.lpSum([c[i] * x[i] for i in range(n)])
@@ -137,8 +136,6 @@ if __name__ == '__main__':
     n_items = len(values)
 
     c = [-v for v in values]  # 取负号，最小化
-    A_ub = [weights]
-    b_ub = [capacity]
     bounds = [(0, 1) for _ in range(n_items)]
 
     result = solve_ilp(c, A_ub=np.array([weights]), b_ub=[capacity],

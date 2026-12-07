@@ -6,17 +6,19 @@
 
 ## 模型列表
 
-| 模型 | 文件 | 适用场景 | 推荐软件 |
-|------|------|---------|---------|
-| 面板数据分析 | `panel_data.md` | 多截面+多时段数据 | Stata/R/Python |
-| 双重差分法(DID) | `did.md` | 政策效果评估 | Stata/Python |
-| 断点回归(RDD) | `rdd.md` | 临界点政策效应 | Stata/R |
-| 工具变量(IV) | `instrumental_variable.md` | 内生性处理 | Stata/R |
-| 中介/调节效应 | `mediation_moderation.md` | 机制分析 | SPSS/R |
-| 结构方程(SEM) | `structural_equation.md` | 潜变量+路径分析 | Amos/R(lavaan) |
-| 空间计量 | `spatial_econometrics.md` | 地理数据空间依赖 | GeoDa/R |
-| 生存分析 | `survival_analysis.md` | 时间-事件数据 | R(survival) |
-| 合成控制法 | `synthetic_control.md` | 单一处理单元政策评估 | R(SCM) |
+| 方法 | 文档 | 代码 | 适用场景 | 推荐软件 |
+|------|------|------|---------|---------|
+| 双重差分法(DID) | 未编写 | `did.py` | 政策效果评估、平行趋势检验、安慰剂检验 | Python(statsmodels/linearmodels) |
+| 面板数据分析 | 未编写 | 未实现 | 多截面+多时段数据 | Stata/R/Python |
+| 断点回归(RDD) | 未编写 | 未实现 | 临界点政策效应 | Stata/R |
+| 工具变量(IV) | 未编写 | 未实现 | 内生性处理 | Stata/R |
+| 中介/调节效应 | 未编写 | 未实现 | 机制分析 | SPSS/R |
+| 结构方程(SEM) | 未编写 | 未实现 | 潜变量+路径分析 | Amos/R(lavaan) |
+| 空间计量 | 未编写 | 未实现 | 地理数据空间依赖 | GeoDa/R |
+| 生存分析 | 未编写 | 未实现 | 时间-事件数据 | R(survival) |
+| 合成控制法 | 未编写 | 未实现 | 单一处理单元政策评估 | R(SCM) |
+
+本分类目前没有模型文档；代码只覆盖 DID 及其平行趋势、安慰剂检验，其余方法需要按教材和软件文档自行实现。
 
 ## 统计建模特殊要求
 
@@ -49,9 +51,9 @@
 ## 代码索引
 
 Python 实现在 `algorithms/python/`：
-- `did.py` — 双重差分法
-- `panel_analysis.py` — 面板数据分析
-- `iv_2sls.py` — 工具变量2SLS
+- `did.py` — `classic_did`、`did_panel`（双向固定效应）、`parallel_trend_test`、`placebo_test`
+
+仓库没有 `panel_analysis.py` 或 `iv_2sls.py`；面板回归、工具变量等请使用 statsmodels/linearmodels 或 Stata/R。
 
 ## 常见选题方向（统计建模大赛）
 

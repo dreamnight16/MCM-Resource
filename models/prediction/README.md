@@ -6,16 +6,13 @@
 
 ## 模型列表
 
-| 模型 | 文件 | 适用条件 | 数据需求 |
-|------|------|---------|---------|
-| 灰色预测 | `grey_prediction.md` | 小样本(4-10个)、短期 | 极少 |
-| 时间序列分析 | `time_series.md` | 时序数据、中短期 | 中等(30+) |
-| 回归分析 | `regression.md` | 有自变量、关系明确 | 取决于自变量数 |
-| 马尔可夫预测 | `markov.md` | 状态转移、无后效性 | 状态序列 |
-| 神经网络预测 | `neural_network_prediction.md` | 复杂非线性、大量数据 | 大(数百+) |
-| 深度学习预测 | `deep_learning_prediction.md` | 长序列、高维数据 | 大量(数千+) |
-| 插值与拟合 | `interpolation_fitting.md` | 数据补全、曲线平滑 | 任意 |
-| 组合预测 | `integrated_forecasting.md` | 提高精度、降低风险 | 同上 |
+| 模型 | 文档 | 代码 | 适用条件 | 数据需求 |
+|------|------|------|---------|---------|
+| 灰色预测 | [grey_prediction.md](grey_prediction.md) | `grey_model.py`、`grey_model.m` | 小样本(4-10个)、短期 | 极少 |
+| 时间序列分析 | [time_series.md](time_series.md) | `arima.py`、`arima_forecast.m` | 时序数据、中短期 | 中等(30+) |
+| 深度学习预测 | 未编写 | `lstm_predictor.py`（需要 TensorFlow） | 长序列、高维数据 | 大量(数千+) |
+
+以下主题只出现在本分类的知识框架里，仓库目前没有对应文档或代码：回归分析、马尔可夫预测、一般神经网络预测、插值与拟合、组合预测。
 
 ## 精度评估指标
 
@@ -39,15 +36,13 @@
 ## 代码索引
 
 Python 实现在 `algorithms/python/`：
-- `grey_model.py` — GM(1,1)灰色预测
-- `exponential_smoothing.py` — 指数平滑（一/二/三次）
+- `grey_model.py` — GM(1,1) 灰色预测
 - `arima.py` — ARIMA/SARIMA（statsmodels）
-- `lstm_predictor.py` — Keras LSTM 预测
+- `lstm_predictor.py` — Keras LSTM 预测（未安装 TensorFlow 时不会运行）
 
 MATLAB 实现在 `algorithms/matlab/`：
-- `grey_model.m` — GM(1,1)灰色预测
-- `exponential_smoothing.m` — 指数平滑
-- `arima_model.m` — ARIMA（Econometric Modeler/代码）
+- `grey_model.m` — GM(1,1) 灰色预测
+- `arima_forecast.m` — ARIMA 预测
 
 ## 常见赛题
 

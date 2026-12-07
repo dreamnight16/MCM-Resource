@@ -6,17 +6,18 @@
 
 ## 模型列表
 
-| 模型 | 文件 | 适用场景 |
-|------|------|---------|
-| ODE基础 | `ode_basics.md` | 带时间演化的连续系统 |
-| PDE数值解 | `pde_numerical.md` | 空间+时间多维系统 |
-| 稳定性分析 | `stability_analysis.md` | 系统长期行为判别 |
-| 人口/生态模型 | `population_model.md` | 人口增长、种群竞争 |
-| 传染病模型 | `infectious_disease.md` | SIR/SEIR、传染病传播 |
-| 扩散模型 | `diffusion_model.md` | 热传导、污染物扩散 |
-| 量纲分析 | `dimensional_analysis.md` | 物理量关系推导（A题高频） |
-| 运动学/动力学 | `kinematic_model.md` | 运动轨迹、力学系统 |
-| 流体力学基础 | `fluid_mechanics_basics.md` | 简化 N-S 方程应用 |
+| 主题 | 文档 | 代码 |
+|------|------|------|
+| ODE 数值解 | 未编写 | `ode_solver.py`：SciPy `solve_ivp`、手写 RK4、相图 |
+| PDE 数值解 | 未编写 | 未实现 |
+| 稳定性分析 | 未编写 | 未实现；`phase_portrait` 只能画相图，不判定稳定性 |
+| 人口/生态、传染病模型 | 未编写 | `ode_solver.py` 内置 logistic 增长、Lotka-Volterra、SIR、SEIR 示例 |
+| 扩散模型 | 未编写 | 未实现 |
+| 量纲分析 | 未编写 | 未实现 |
+| 运动学/动力学 | 未编写 | 未实现；ODE 部分可复用 `ode_solver.py` |
+| 流体力学基础 | 未编写 | 未实现 |
+
+本分类目前没有模型文档。仓库提供通用 ODE 初值问题求解器、相图工具和几个常见方程示例；PDE、专用稳定性分析需要自己建立方程后调用 `solve_ivp`，或另写代码。
 
 ## 建模流程
 
@@ -30,14 +31,14 @@
 
 ## A题常见物理背景
 
-| 场景 | 常用方程 | 涉及模型 |
+| 场景 | 常用方程 | 仓库现状 |
 |------|---------|---------|
-| 热传导 | 傅里叶热传导方程 (PDE) | pde_numerical |
-| 流体流动 | Navier-Stokes简化解 | fluid_mechanics_basics |
-| 振动/波动 | 波动方程 | ode_basics |
-| 扩散过程 | Fick扩散定律 | diffusion_model |
-| 动力学 | 牛顿第二定律 | kinematic_model |
-| 化学反应 | 反应速率方程 | ode_basics |
+| 热传导 | 傅里叶热传导方程 (PDE) | 无 PDE 求解代码 |
+| 流体流动 | Navier-Stokes 简化解 | 无流体求解代码 |
+| 振动/波动 | 波动方程 | 可化为 ODE 后用 `ode_solver.py` |
+| 扩散过程 | Fick 扩散定律 | 无扩散方程代码 |
+| 动力学 | 牛顿第二定律 | 可化为 ODE 后用 `ode_solver.py` |
+| 化学反应 | 反应速率方程 | 可化为 ODE 后用 `ode_solver.py` |
 
 ## 数值方法速查
 
@@ -51,13 +52,9 @@
 ## 代码索引
 
 Python 实现在 `algorithms/python/`：
-- `ode_solver.py` — ODE求解（scipy.solve_ivp）
-- `finite_difference.py` — 有限差分法解 PDE
-- `sir_model.py` — SIR/SEIR 传染病模型
+- `ode_solver.py` — `solve_ode`（封装 `solve_ivp`）、`rk4_solver`、`phase_portrait`，以及 `logistic_growth`、`lotka_volterra`、`sir_model`、`seir_model` 示例方程
 
-MATLAB 实现在 `algorithms/matlab/`：
-- `ode_solver.m` — ODE求解（ode45/ode15s）
-- `finite_difference.m` — 有限差分法
+MATLAB 目录目前没有 ODE 或有限差分脚本。仓库没有 `finite_difference.py`；SIR/SEIR 函数在 `ode_solver.py` 内，不在单独的 `sir_model.py`。
 
 ## 常见赛题
 

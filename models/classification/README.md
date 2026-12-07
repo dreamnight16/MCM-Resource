@@ -6,17 +6,16 @@
 
 ## 模型列表
 
-| 模型 | 文件 | 类型 | 特点 |
-|------|------|------|------|
-| 支持向量机(SVM) | `svm.md` | 有监督 | 小样本分类效果好、核技巧 |
-| 决策树/随机森林 | `decision_tree_random_forest.md` | 有监督 | 可解释性强、不易过拟合 |
-| XGBoost/LightGBM | `xgboost_lightgbm.md` | 有监督 | C题核心竞争力、表格数据SOTA |
-| 聚类分析 | `clustering.md` | 无监督 | K-means/层次/DBSCAN/高斯混合 |
-| Fisher判别 | `fisher_discriminant.md` | 有监督 | 经典线性判别、降维 |
-| 逻辑回归 | `logistic_regression.md` | 有监督 | 二分类/多分类、概率输出 |
-| 集成学习 | `ensemble_stacking.md` | 有监督 | Stacking/Blending/Bagging/Boosting |
-| NLP基础 | `nlp_basics.md` | — | TF-IDF/LDA/Word2Vec、文本分类 |
-| 贝叶斯方法 | `bayesian_methods.md` | 有监督/无监督 | 朴素贝叶斯、贝叶斯推断、MCMC |
+| 模型 | 文档 | 代码 | 类型 | 特点 |
+|------|------|------|------|------|
+| 支持向量机(SVM) | 未编写 | `svm_classifier.py`、`svm_classifier.m` | 有监督 | 小样本分类、核技巧；脚本同时含回归接口 |
+| 随机森林 | 未编写 | `decision_tree.py` | 有监督 | 可解释性较好、不易过拟合；脚本只实现随机森林 |
+| XGBoost/LightGBM | 未编写 | `xgboost_lightgbm.py` | 有监督 | 表格数据常用；需要对应第三方库 |
+| 聚类分析 | 未编写 | `clustering.py`、`kmeans.m` | 无监督 | K-means、层次聚类、DBSCAN |
+| 贝叶斯方法 | 未编写 | `bayesian_mcmc.py` | 有监督/无监督 | Metropolis-Hastings、贝叶斯更新 |
+| NLP基础 | 未编写 | `nlp_basics.py` | — | TF-IDF、LDA、中文分词；Word2Vec 未实现 |
+
+本分类目前没有模型文档，只有可运行代码。Fisher 判别、逻辑回归、Stacking/Blending、朴素贝叶斯分类尚未实现；下面的选择图是通用方法框架，不代表仓库已覆盖其中全部模型。
 
 ## 模型选择建议
 
@@ -53,20 +52,16 @@
 ## 代码索引
 
 Python 实现在 `algorithms/python/`：
-- `svm_classifier.py` — SVM分类（sklearn.svm）
-- `kmeans.py` — K-means聚类
-- `decision_tree.py` — 决策树
-- `random_forest.py` — 随机森林
-- `xgboost_model.py` — XGBoost
-- `lightgbm_model.py` — LightGBM
-- `fisher_discriminant.py` — Fisher判别
-- `nlp_lda.py` — LDA主题模型
-- `bayesian.py` — 贝叶斯推断
+- `svm_classifier.py` — SVM 分类与回归
+- `decision_tree.py` — 随机森林分类与回归
+- `clustering.py` — K-means、肘部法、层次聚类、DBSCAN
+- `xgboost_lightgbm.py` — XGBoost/LightGBM 分类与回归
+- `nlp_basics.py` — 中文预处理、TF-IDF、LDA
+- `bayesian_mcmc.py` — Metropolis-Hastings、贝叶斯更新
 
 MATLAB 实现在 `algorithms/matlab/`：
-- `svm_classifier.m` — SVM分类
-- `kmeans.m` — K-means聚类
-- `fisher_discriminant.m` — Fisher判别
+- `svm_classifier.m` — SVM 分类
+- `kmeans.m` — K-means 聚类
 
 ## 常见赛题
 

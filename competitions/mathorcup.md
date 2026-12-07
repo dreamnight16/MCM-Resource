@@ -54,7 +54,6 @@
 
 ## 相关模型
 
-- `models/optimization/linear_programming.md`
-- `models/optimization/integer_programming.md`
-- `models/optimization/scheduling.md`
-- `models/optimization/game_theory.md`
+- [线性规划](../models/optimization/linear_programming.md)
+- 代码：`algorithms/python/lp_solver.py`（线性/整数规划）、`genetic_algorithm.py`、`particle_swarm.py`、`simulated_annealing.py`（智能优化）、`dijkstra.py`、`floyd.py`、`kruskal.py`、`prim.py`（图与网络）、`game_theory.py`（博弈）
+- 仓库没有 `scheduling.md`、`integer_programming.md` 或 `game_theory.md` 模型文档；整数规划代码见 `integer_programming.py`（`solve_ip`、`solve_knapsack`、`solve_assignment`）和 `lp_solver.py`（`solve_ilp`）。

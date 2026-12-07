@@ -25,11 +25,14 @@ def mc_integrate(f, a, b, n=100000):
     Returns
     -------
     估计值, 标准误差
+        标准误差按积分估计量计算：|b-a| * std(f(X)) / sqrt(n)
     """
+    if n < 2:
+        raise ValueError("n 必须至少为 2")
     x = np.random.uniform(a, b, n)
     y = f(x)
     mean_val = np.mean(y)
-    std_err = np.std(y) / np.sqrt(n)
+    std_err = abs(b - a) * np.std(y, ddof=1) / np.sqrt(n)
     return (b - a) * mean_val, std_err
 
 
@@ -88,7 +91,12 @@ def mc_queue_sim(arrival_rate, service_rate, num_customers=10000):
     -------
     dict: 平均等待时间、平均队列长度、服务器利用率等
     """
-    np.random.seed(42)
+    if arrival_rate <= 0 or service_rate <= 0:
+        raise ValueError("arrival_rate 和 service_rate 必须为正")
+    if service_rate <= arrival_rate:
+        raise ValueError("M/M/1 需要 service_rate > arrival_rate，否则队列不稳定")
+
+    # 固定随机种子，重复运行可比；使用局部 RandomState 避免改动全局 RNG
     rng = np.random.RandomState(42)
 
     # 生成到达间隔（指数分布）和服务时间

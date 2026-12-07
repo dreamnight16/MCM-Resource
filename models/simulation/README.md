@@ -6,13 +6,15 @@
 
 ## 模型列表
 
-| 模型 | 文件 | 适用场景 | 复杂度 |
-|------|------|---------|--------|
-| 蒙特卡洛模拟 | `monte_carlo.md` | 积分、优化、风险分析、随机过程 | ⭐ |
-| 系统动力学 | `system_dynamics.md` | 存量-流量系统、反馈回路、政策长期影响 | ⭐⭐⭐ |
-| 元胞自动机 | `cellular_automaton.md` | 森林火灾、交通流、病毒传播、城市扩张 | ⭐⭐ |
-| Agent-Based建模 | `agent_based_model.md` | 行人疏散、经济行为、生态系统 | ⭐⭐⭐ |
-| Bootstrap | `bootstrap.md` | 置信区间、假设检验、模型不确定性 | ⭐ |
+| 模型 | 文档 | 代码 | 适用场景 | 复杂度 |
+|------|------|------|---------|--------|
+| 蒙特卡洛模拟 | 未编写 | `monte_carlo.py`、`monte_carlo.m` | 积分、优化、排队、风险分析 | ⭐ |
+| 系统动力学 | 未编写 | `system_dynamics.py` | 存量-流量系统、反馈回路、Bass 扩散 | ⭐⭐⭐ |
+| 元胞自动机 | 未编写 | 未实现 | 森林火灾、交通流、病毒传播、城市扩张 | ⭐⭐ |
+| Agent-Based建模 | 未编写 | 未实现 | 行人疏散、经济行为、生态系统 | ⭐⭐⭐ |
+| Bootstrap | 未编写 | 未实现 | 置信区间、假设检验、模型不确定性 | ⭐ |
+
+本分类目前没有模型文档。下面的选择图是通用方法框架，仓库实际只实现蒙特卡洛和系统动力学。
 
 ## 模型选择
 
@@ -41,14 +43,13 @@
 ## 代码索引
 
 Python 实现在 `algorithms/python/`：
-- `monte_carlo.py` — 蒙特卡洛模拟（积分/优化/排队）
-- `system_dynamics.py` — 系统动力学（存量-流量）
-- `cellular_automaton.py` — 元胞自动机
-- `bootstrap.py` — Bootstrap 重抽样
+- `monte_carlo.py` — 圆周率、积分、优化、排队、现金流风险
+- `system_dynamics.py` — `StockFlowModel`、Bass 扩散、S 型增长
 
 MATLAB 实现在 `algorithms/matlab/`：
 - `monte_carlo.m` — 蒙特卡洛模拟
-- `cellular_automaton.m` — 元胞自动机
+
+仓库没有 `cellular_automaton.py`、`bootstrap.py` 或 MATLAB 元胞自动机脚本。
 
 ## 常见赛题
 

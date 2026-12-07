@@ -4,6 +4,11 @@
 
 A comprehensive knowledge base designed for **all types of mathematical modeling competitions**. Centered on mathematical models + code implementation, with thesis writing as a supplement, covering both Python and MATLAB.
 
+<p align="center">
+  <img src="docs/structure.svg" alt="Structure: five documented models, five index-only categories, 37 runnable scripts, 74 tests, competition guides, templates, optional AI tools, and CI checks" width="100%">
+</p>
+<p align="center"><sub>Five complete model documents, five index-only categories, 37 standalone scripts, and 74 tests.</sub></p>
+
 ## Directory Structure
 
 ```

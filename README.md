@@ -2,7 +2,7 @@
 
 # Mathematical Modeling Contest Knowledge Base
 
-A comprehensive knowledge base designed for **all types of mathematical modeling competitions**. Centered on mathematical models + code implementation, with thesis writing as a supplement, covering both Python and MATLAB.
+A knowledge base for mathematical modeling competitions. It focuses on mathematical models with runnable code, with thesis writing as a supplement, and covers Python and MATLAB.
 
 <p align="center">
   <img src="docs/structure.svg" alt="Structure: five documented models, five index-only categories, 37 runnable scripts, 74 tests, competition guides, templates, optional AI tools, and CI checks" width="100%">
@@ -60,12 +60,12 @@ MCM-Resource/
 | Financial data | `models/optimization/` + `models/statistics/` | `lp_solver.py`; [time_series.md](models/prediction/time_series.md); `arima.py` |
 | Need AI assistance | `ai-tools/` | [stage-prompts.md](ai-tools/prompts/stage-prompts.md), [claude-skill.md](ai-tools/skills/claude-skill.md), [ai-workflow.md](ai-tools/workflow/ai-workflow.md) |
 
-## AI-Assisted Tools (New in 2026)
+## AI-Assisted Tools
 
 Starting from MCM/ICM 2026, the use of AI tools is explicitly permitted. This repository provides:
 - **[Stage-Specific Prompt Templates](ai-tools/prompts/stage-prompts.md)** — Complete prompts from topic selection to thesis writing
-- **[De-AI-ification Writing Techniques](ai-tools/prompts/anti-ai-writing.md)** — 40+ techniques to make AI-generated text sound human-written
-- **[Claude Code Skill](ai-tools/skills/claude-skill.md)** — Automatically activates mathematical modeling expertise after installation
+- **[Editing AI-Generated Text](ai-tools/prompts/anti-ai-writing.md)** — 40+ techniques for revising AI-generated text
+- **[Claude Code Skill](ai-tools/skills/claude-skill.md)** — Math modeling skill configuration for Claude Code
 - **[AI-Assisted Full Workflow](ai-tools/workflow/ai-workflow.md)** — 96-hour timeline + AI checklist
 
 The `ai-tools/` directory is optional. The model documentation, runnable

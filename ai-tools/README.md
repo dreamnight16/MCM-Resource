@@ -46,7 +46,7 @@ ai-tools/
 | 项目 | 地址 | 特点 |
 |------|------|------|
 | **mathmodel-skill** | `github.com/handsomeZR-netizen/mathmodel-skill` | 10阶段工程化 Skill，支持 Claude Code/Codex CLI，含 91 篇获奖论文数据 |
-| **MM-Agent** | `github.com/usail-hkust/LLM-MM-Agent` | NeurIPS 论文方案，GPT-4o 驱动，2025 美赛 Finalist |
+| **MM-Agent** | `github.com/usail-hkust/LLM-MM-Agent` | NeurIPS 论文方案，使用 GPT-4o，2025 美赛 Finalist |
 | **categorical-meta-prompting** | `github.com/manutej/categorical-meta-prompting` | 范畴论基础的结构化提示词工程 |
 
 ## AI 使用红线

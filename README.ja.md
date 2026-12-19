@@ -2,7 +2,7 @@
 
 # 数学モデリングコンテスト知識ベース
 
-**あらゆるタイプの数学モデリングコンテスト**に対応した汎用知識ベース。数学モデル + コード実装を核とし、論文作成を補助として、Python と MATLAB の両言語をカバーしています。
+数学モデリングコンテスト向けの知識ベースです。数学モデルと実行可能なコードを中心に、論文作成を補助として、Python と MATLAB の両方を扱います。
 
 <p align="center">
   <img src="docs/structure.svg" alt="構成：完成済みモデル文書 5 件、索引のみのカテゴリ 5 件、実行可能スクリプト 37 本、テスト 74 件、コンテストガイド、テンプレート、任意の AI ツール、CI チェック" width="100%">
@@ -60,12 +60,12 @@ MCM-Resource/
 | 金融データ | `models/optimization/` + `models/statistics/` | `lp_solver.py`；[time_series.md](models/prediction/time_series.md)；`arima.py` |
 | AI 活用が必要 | `ai-tools/` | [stage-prompts.md](ai-tools/prompts/stage-prompts.md)、[claude-skill.md](ai-tools/skills/claude-skill.md)、[ai-workflow.md](ai-tools/workflow/ai-workflow.md) |
 
-## AI 活用ツール（2026年新規）
+## AI 活用ツール
 
 MCM/ICM 2026 より、AI ツールの使用が明示的に許可されました。このリポジトリでは以下を提供します：
 - **[段階別プロンプトテンプレート](ai-tools/prompts/stage-prompts.md)** — テーマ選定から論文作成までの完全プロンプト
-- **[AI臭を消すライティングテクニック](ai-tools/prompts/anti-ai-writing.md)** — AI生成文を人間らしくする40以上のテクニック
-- **[Claude Code Skill](ai-tools/skills/claude-skill.md)** — インストール後、数学モデリングの専門知識を自動活性化
+- **[AI 生成文の書き直し](ai-tools/prompts/anti-ai-writing.md)** — 40 以上の書き直しテクニック
+- **[Claude Code Skill](ai-tools/skills/claude-skill.md)** — 数学モデリング用の Claude Code スキル設定
 - **[AI活用フルワークフロー](ai-tools/workflow/ai-workflow.md)** — 96時間タイムライン + AI チェックリスト
 
 `ai-tools/` ディレクトリはオプションです。モデル文書、実行可能なアルゴリズム、

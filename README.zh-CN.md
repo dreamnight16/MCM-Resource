@@ -2,7 +2,7 @@
 
 # 数学建模竞赛知识库
 
-面向**全类型数学建模竞赛**的通用知识库。以数学模型 + 代码实现为核心，论文写作为辅助，覆盖 Python 和 MATLAB 两种语言。
+数学建模竞赛知识库。以数学模型和可运行代码为主，论文写作为辅，覆盖 Python 和 MATLAB。
 
 <p align="center">
   <img src="docs/structure.svg" alt="结构：五份完整模型文档、五个仅有索引的类别、37 个可运行脚本、74 个测试、竞赛指南、模板、可选 AI 工具与 CI 检查" width="100%">
@@ -60,12 +60,12 @@ MCM-Resource/
 | 金融数据 | `models/optimization/` + `models/statistics/` | `lp_solver.py`；[time_series.md](models/prediction/time_series.md)；`arima.py` |
 | 需要 AI 辅助 | `ai-tools/` | [stage-prompts.md](ai-tools/prompts/stage-prompts.md)、[claude-skill.md](ai-tools/skills/claude-skill.md)、[ai-workflow.md](ai-tools/workflow/ai-workflow.md) |
 
-## AI 辅助工具（2026 新增）
+## AI 辅助工具
 
 美赛 2026 起明确允许使用 AI 工具。本仓库提供：
 - **[分阶段提示词模板](ai-tools/prompts/stage-prompts.md)** — 从选题到论文写作的完整提示词
-- **[去 AI 化写作技巧](ai-tools/prompts/anti-ai-writing.md)** — 40+ 技巧让 AI 写得不带 AI 味
-- **[Claude Code Skill](ai-tools/skills/claude-skill.md)** — 安装后可自动激活数学建模专业知识
+- **[改写 AI 生成文本](ai-tools/prompts/anti-ai-writing.md)** — 40 多条改写技巧
+- **[Claude Code Skill](ai-tools/skills/claude-skill.md)** — 数学建模工作的 Claude Code 技能配置
 - **[AI 辅助全流程](ai-tools/workflow/ai-workflow.md)** — 96 小时时间线 + AI 检查清单
 
 `ai-tools/` 目录是可选的。模型文档、可运行算法、赛事指南、模板、示例

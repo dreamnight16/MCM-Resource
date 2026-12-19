@@ -62,16 +62,16 @@ MCM-Resource/
 
 ## AI 輔助工具
 
-美賽 2026 起明確允許使用 AI 工具。本倉庫提供：
-- **[分階段提示詞模板](ai-tools/prompts/stage-prompts.md)** — 從選題到論文寫作的完整提示詞
-- **[改寫 AI 生成文字](ai-tools/prompts/anti-ai-writing.md)** — 40 多條改寫技巧
+各賽事對 AI 工具的規定依年份與賽事而異，使用前請查閱當屆官方規則。`ai-tools/` 目錄提供選用參考：
+- **[分階段提示詞模板](ai-tools/prompts/stage-prompts.md)** — 選題、建模、程式碼與寫作階段的提示詞
+- **[改寫 AI 生成文字](ai-tools/prompts/anti-ai-writing.md)** — 風格提示詞與 20 條檢查清單
 - **[Claude Code Skill](ai-tools/skills/claude-skill.md)** — 數學建模工作的 Claude Code 技能設定
 - **[AI 輔助全流程](ai-tools/workflow/ai-workflow.md)** — 96 小時時間線 + AI 檢查清單
 
 `ai-tools/` 目錄是選用的。模型文件、可執行演算法、賽事指南、模板、範例
 資料和測試均不呼叫 AI 服務，也不需要帳號或憑證。
 
-## 覆蓋賽事
+## 賽事參考
 
 | 梯隊 | 賽事 | 時間 | 核心題型 |
 |------|------|------|---------|
@@ -86,7 +86,7 @@ MCM-Resource/
 | 專 | **泰迪盃** | 4月 | 大數據/資料探勘 |
 | 專 | **大灣區盃** | 11月 | 金融數學建模 |
 
-詳見 [`competitions/`](competitions/) 目錄下各賽事專項指南。
+已有專項指南的賽事：MCM/ICM 美賽、CUMCM 國賽、MathorCup 媽媽盃、統計建模大賽；其餘賽事僅供參考。
 
 ## 使用指引
 

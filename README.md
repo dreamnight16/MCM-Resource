@@ -62,17 +62,17 @@ MCM-Resource/
 
 ## AI-Assisted Tools
 
-Starting from MCM/ICM 2026, the use of AI tools is explicitly permitted. This repository provides:
-- **[Stage-Specific Prompt Templates](ai-tools/prompts/stage-prompts.md)** — Complete prompts from topic selection to thesis writing
-- **[Editing AI-Generated Text](ai-tools/prompts/anti-ai-writing.md)** — 40+ techniques for revising AI-generated text
+Contest rules on AI tools vary by year and competition; check the current official rules before using any AI service. The `ai-tools/` directory contains optional reference material:
+- **[Stage-Specific Prompt Templates](ai-tools/prompts/stage-prompts.md)** — Prompts for topic selection, modeling, coding, and writing
+- **[Editing AI-Generated Text](ai-tools/prompts/anti-ai-writing.md)** — Style prompts and a 20-item checklist for revising drafts
 - **[Claude Code Skill](ai-tools/skills/claude-skill.md)** — Math modeling skill configuration for Claude Code
-- **[AI-Assisted Full Workflow](ai-tools/workflow/ai-workflow.md)** — 96-hour timeline + AI checklist
+- **[AI-Assisted Full Workflow](ai-tools/workflow/ai-workflow.md)** — 96-hour timeline and AI usage checklist
 
 The `ai-tools/` directory is optional. The model documentation, runnable
 algorithms, competition guides, templates, sample data, and tests work without
 an AI service, account, or credential.
 
-## Covered Competitions
+## Competition Reference
 
 | Tier | Competition | Time | Core Problem Types |
 |------|------------|------|-------------------|
@@ -87,7 +87,7 @@ an AI service, account, or credential.
 | S | **Teddy Cup** | April | Big Data/Data Mining |
 | S | **Greater Bay Area Cup** | November | Financial Mathematical Modeling |
 
-See detailed competition-specific guides under the [`competitions/`](competitions/) directory.
+Detailed guides exist for MCM/ICM, CUMCM, MathorCup, and the Statistics Modeling Contest; other entries are listed for reference.
 
 ## Usage Guide
 

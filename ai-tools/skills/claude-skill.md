@@ -87,23 +87,17 @@ description: 数学建模竞赛助手。当用户讨论数学建模、美赛(MCM
 
 Claude 会根据 Skill 中的决策树推荐 AHP/TOPSIS，并主动讲解原理、给代码、提醒灵敏性分析。
 
-## 进阶：参考 mathmodel-skill
+## 外部参考
 
-GitHub 项目 `handsomeZR-netizen/mathmodel-skill` 提供了更工程化的 Skill 方案：
-- **10 阶段流程**：选题→文献→假设→建模→求解→验证→写作→润色→排版→提交
-- **4 层反馈机制**：每阶段输出经过自检→交叉验证→一致性分析→质量评估
-- **题型差异化**：物理机理/离散决策/大数据统计/环境可持续分别适配不同模型权重
-- **91 篇真获奖论文数据**：烘焙到 Skill 中的领域知识
-
-推荐去该项目的 GitHub 页面查看完整 Skill 文件，作为本 Skill 的增强参考。
+GitHub 项目 [handsomeZR-netizen/mathmodel-skill](https://github.com/handsomeZR-netizen/mathmodel-skill) 提供了另一套数学建模 Skill 实现，具体流程与内容以其仓库页面为准。
 
 ## 多工具兼容
 
-除了 Claude Code，以下工具也支持类似 Skill/Agent 机制：
+除了 Claude Code，以下工具也提供类似的规则或指令配置机制：
 
-| 工具 | 配置方式 | 推荐度 |
-|------|---------|--------|
-| **Claude Code** | `.claude/skills/*/SKILL.md` | ★★★★★ |
-| **Codex CLI** (OpenAI) | `AGENTS.md` 或 skill 配置 | ★★★★ |
-| **Cursor** | `.cursorrules` | ★★★★ |
-| **GitHub Copilot** | 自定义指令 | ★★★ |
+| 工具 | 配置方式 |
+|------|---------|
+| **Claude Code** | `.claude/skills/*/SKILL.md` |
+| **Codex CLI** (OpenAI) | `AGENTS.md` 或 skill 配置 |
+| **Cursor** | `.cursorrules` |
+| **GitHub Copilot** | 自定义指令 |

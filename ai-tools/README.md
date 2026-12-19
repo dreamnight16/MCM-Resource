@@ -2,7 +2,7 @@
 
 ## 概述
 
-2026 年起美赛、国赛等主流赛事相继放开 AI 工具使用。AI 不是"自动驾驶仪"，而是**第四位队友**——帮你查资料、写代码、润色文字，但核心建模和判断仍然由人主导。
+不同赛事对 AI 工具的规定不同，使用前应以当届官方规则为准。AI 可以辅助资料检索、代码编写和文字润色；模型假设、推导与结论仍由参赛者负责。
 
 ## 目录结构
 
@@ -11,7 +11,7 @@ ai-tools/
 ├── README.md                    ← 你在这里
 ├── prompts/                     # 提示词模板库
 │   ├── stage-prompts.md         # 分阶段提示词（分析→建模→代码→写作）
-│   └── anti-ai-writing.md       # 去AI化写作40个技巧
+│   └── anti-ai-writing.md       # 去 AI 化写作提示词与 20 条速查
 ├── skills/                      # Claude Code / Codex CLI Skill 配置
 │   └── claude-skill.md          # 数学建模 Skill 安装与使用指南
 └── workflow/                    # AI 辅助全流程
@@ -20,9 +20,9 @@ ai-tools/
 
 ## 快速开始
 
-### 1. 安装数学建模 Skill（推荐）
+### 1. 安装数学建模 Skill（可选）
 
-在项目根目录创建 `.claude/skills/math-modeling/SKILL.md`，让 Claude Code 在建模时自动加载专业知识。
+在项目根目录创建 `.claude/skills/math-modeling/SKILL.md`，让 Claude Code 在建模时读取该 Skill 的内容。
 
 详见 [`skills/claude-skill.md`](skills/claude-skill.md)
 
@@ -35,23 +35,23 @@ ai-tools/
 - **写作阶段** → 第 4 节
 - **去 AI 味** → [`anti-ai-writing.md`](prompts/anti-ai-writing.md)
 
-### 3. 遵循 AI 使用规范
+### 3. 使用限制
 
-- 美赛 2026：论文后必须附 **AI 使用报告**（使用工具、目的、范围）
-- 核心建模和推导不可完全依赖 AI
-- 所有 AI 生成的公式和代码必须人工验证
+- 使用前查阅当届赛事官方规则；若赛事要求披露 AI 使用情况，按要求提交声明（工具、目的、范围）
+- 模型假设、推导与结论由参赛者确认
+- AI 生成的公式和代码需人工验证
 
-## 同类开源项目参考
+## 同类开源项目
 
-| 项目 | 地址 | 特点 |
-|------|------|------|
-| **mathmodel-skill** | `github.com/handsomeZR-netizen/mathmodel-skill` | 10阶段工程化 Skill，支持 Claude Code/Codex CLI，含 91 篇获奖论文数据 |
-| **MM-Agent** | `github.com/usail-hkust/LLM-MM-Agent` | NeurIPS 论文方案，使用 GPT-4o，2025 美赛 Finalist |
-| **categorical-meta-prompting** | `github.com/manutej/categorical-meta-prompting` | 范畴论基础的结构化提示词工程 |
+以下为外部项目，内容与维护状态以各自仓库为准：
 
-## AI 使用红线
+- [mathmodel-skill](https://github.com/handsomeZR-netizen/mathmodel-skill)
+- [MM-Agent](https://github.com/usail-hkust/LLM-MM-Agent)
+- [categorical-meta-prompting](https://github.com/manutej/categorical-meta-prompting)
 
-- 绝不直接复制 AI 生成的段落到论文
-- 绝不无验证使用 AI 生成的代码/公式
-- 绝不让 AI 编造参考文献
-- 必须提交真实的 AI 使用报告
+## 注意事项
+
+- 不要把 AI 生成的段落直接复制到论文
+- AI 生成的代码和公式需验证后再使用
+- 参考文献需核对原文，不要编造引用
+- 如赛事要求 AI 使用声明，按官方要求如实提交

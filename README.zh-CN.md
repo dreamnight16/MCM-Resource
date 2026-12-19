@@ -62,16 +62,16 @@ MCM-Resource/
 
 ## AI 辅助工具
 
-美赛 2026 起明确允许使用 AI 工具。本仓库提供：
-- **[分阶段提示词模板](ai-tools/prompts/stage-prompts.md)** — 从选题到论文写作的完整提示词
-- **[改写 AI 生成文本](ai-tools/prompts/anti-ai-writing.md)** — 40 多条改写技巧
+各赛事对 AI 工具的规定按年份和赛事不同，使用前请查阅当届官方规则。`ai-tools/` 目录提供可选参考：
+- **[分阶段提示词模板](ai-tools/prompts/stage-prompts.md)** — 选题、建模、代码与写作阶段的提示词
+- **[改写 AI 生成文本](ai-tools/prompts/anti-ai-writing.md)** — 风格提示词与 20 条检查清单
 - **[Claude Code Skill](ai-tools/skills/claude-skill.md)** — 数学建模工作的 Claude Code 技能配置
 - **[AI 辅助全流程](ai-tools/workflow/ai-workflow.md)** — 96 小时时间线 + AI 检查清单
 
 `ai-tools/` 目录是可选的。模型文档、可运行算法、赛事指南、模板、示例
 数据和测试均不调用 AI 服务，也不需要账号或凭据。
 
-## 覆盖赛事
+## 赛事参考
 
 | 梯队 | 赛事 | 时间 | 核心题型 |
 |------|------|------|---------|
@@ -86,7 +86,7 @@ MCM-Resource/
 | 专 | **泰迪杯** | 4月 | 大数据/数据挖掘 |
 | 专 | **大湾区杯** | 11月 | 金融数学建模 |
 
-详见 [`competitions/`](competitions/) 目录下各赛事专项指南。
+已有专项指南的赛事：MCM/ICM 美赛、CUMCM 国赛、MathorCup 妈妈杯、统计建模大赛；其余赛事仅作参考。
 
 ## 使用指引
 
